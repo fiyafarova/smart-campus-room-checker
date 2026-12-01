@@ -5,6 +5,7 @@
 | #1 | Improve feedback for invalid duration over 120 minutes | Sofiya Safarova | bug, ux | Open |
 | #2 | Add a regression test for 121 minutes | Sofiya Safarova | test | Open (related to #1) |
 | #3 | Improve contrast of the “Maintenance” label on the blocked-room timeline | Sofiya Safarova | ux, accessibility | Open (found in review of PR #1, not part of this PR) |
+| #4 | Show requested slots after 22:00 on the timeline | Sofiya Safarova | ux | Open (found in review of PR #1, not part of this PR) |
 
 ## Issue #1: Improve feedback for invalid duration over 120 minutes
 
@@ -49,6 +50,22 @@ The label is easy to read. Target: a contrast ratio of at least 4.5:1 (WCAG AA f
 Acceptance criteria
 - The “Maintenance” label is readable on the blocked bar.
 - The blocked-room decision and its message do not change.
+- All tests still pass.
+
+Out of scope for PR #1. Related: #1 (found during its review).
+
+## Issue #4: Show requested slots after 22:00 on the timeline
+
+Current behavior
+A booking from 22:00 to 00:00 is accepted by the rules (the end of the day is allowed), but the timeline only shows 07:00 to 22:00. The requested slot appears as a very thin line at the right edge. Reported by the reviewer, Dilnaz Tubekbayeva, in the review of PR #1.
+
+Expected behavior
+The requested slot is shown as a proper interval, either by extending the timeline to 24:00 or by adjusting the drawing for slots after 22:00.
+
+Acceptance criteria
+- A requested slot from 22:00 to 00:00 is visible with a readable width.
+- Existing bookings keep their correct positions.
+- Availability decisions and messages do not change.
 - All tests still pass.
 
 Out of scope for PR #1. Related: #1 (found during its review).
