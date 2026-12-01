@@ -49,6 +49,7 @@ The label is easy to read. Target: a contrast ratio of at least 4.5:1 (WCAG AA f
 
 Acceptance criteria
 - The “Maintenance” label is readable on the blocked bar.
+- The “Room blocked” text and the “Maintenance” label have a similar visual weight (reviewer comment R2).
 - The blocked-room decision and its message do not change.
 - All tests still pass.
 
