@@ -33,7 +33,7 @@ export function checkAvailability(
   // AC2: reject bookings longer than 120 minutes
   if (end - start > MAX_BOOKING_MINUTES) {
     reasons.push(
-      `Booking length is ${end - start} min, which exceeds the 120-minute maximum.`
+      `Booking length is ${end - start} min, which exceeds the 120-minute maximum. Shorten it by at least ${end - start - MAX_BOOKING_MINUTES} min.`
     );
   }
 
