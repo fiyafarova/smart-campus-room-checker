@@ -4,6 +4,7 @@
 |----|-------|-------|--------|--------|
 | #1 | Improve feedback for invalid duration over 120 minutes | Sofiya Safarova | bug, ux | Open |
 | #2 | Add a regression test for 121 minutes | Sofiya Safarova | test | Open (related to #1) |
+| #3 | Improve contrast of the “Maintenance” label on the blocked-room timeline | Sofiya Safarova | ux, accessibility | Open (found in review of PR #1, not part of this PR) |
 
 ## Issue #1: Improve feedback for invalid duration over 120 minutes
 
@@ -36,3 +37,18 @@ Acceptance criteria
 - npx vitest run passes.
 
 Related: #1. Do not change booking logic in this issue.
+
+## Issue #3: Improve contrast of the “Maintenance” label on the blocked-room timeline
+
+Current behavior
+On Science Seminar Room 310 the timeline shows a brown bar. The small “Maintenance” label on the left is dark red on brown and is hard to read. Reported by the reviewer, Dilnaz Tubekbayeva, in the review of PR #1.
+
+Expected behavior
+The label is easy to read. Target: a contrast ratio of at least 4.5:1 (WCAG AA for normal text).
+
+Acceptance criteria
+- The “Maintenance” label is readable on the blocked bar.
+- The blocked-room decision and its message do not change.
+- All tests still pass.
+
+Out of scope for PR #1. Related: #1 (found during its review).
